@@ -6,7 +6,7 @@
 using namespace std;
 
 // Input validation for choice selection
-int validate_input(int lower_limit, int upper_limit) // perimeters to keep choices between 1 - 4
+int validate_input(int lower_limit, int upper_limit) // perimeters to keep choices between 1 - 6
 {
     int input;
     cin >> input;
@@ -141,7 +141,7 @@ void print_by_id(int rows, string student_id[], string student_name[], double ma
 	
 	cout << "List of student(s) matching the given ID:" << endl;
 	cout << left << setw(15) << "ID#" << setw(15);
-	cout << left << setw(15) << "Name#" << setw(15);
+	cout << left << setw(15) << "Name" << setw(15);
 	cout << left << setw(15) << "Maths" << setw(15);
 	cout << left << setw(15) << "Science" << setw(15);
 	cout << left << setw(15) << "English" << setw(15) << endl;
@@ -284,6 +284,7 @@ void write_report(string file_name, int& rows, string student_id[], string stude
 
 int main()
 {
+	//Variable declarations
 	int choice;
 	int rows = 0;
     
@@ -300,7 +301,7 @@ int main()
     
     bool continue_running = true;
     
-    //Arrays for storing different categories of data
+    //Arrays for storing different categories of student data
     string student_id[CAPACITY];
     string student_name[CAPACITY];
     double maths_marks[CAPACITY];
@@ -319,6 +320,7 @@ int main()
     	
     	cout << endl;
     	
+    	//Display main menu 
     	cout << "Menu:" << endl;
     	cout << "1) Print the Entire List" << endl;
     	cout << "2) Print Details of Student Matching a Given ID" << endl;
