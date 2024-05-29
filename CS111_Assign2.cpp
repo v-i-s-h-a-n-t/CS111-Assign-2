@@ -259,29 +259,88 @@ void print_sorted(int rows, string student_id[], string student_name[], double m
     }
 }
 
-void write_report(string file_name, int& rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[])
-{	
-	ofstream write_file;
+void write_report(string file_name, int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[])
+{
+    // Calculate total marks for each student
+    for (int i = 0; i < rows; ++i)
+    {
+        total_marks[i] = maths_marks[i] + science_marks[i] + english_marks[i];
+    }
+
+    // Sort the arrays by total marks in descending order
+    for (int i = 0; i < rows - 1; ++i)
+    {
+        for (int j = 0; j < rows - i - 1; ++j)
+        {
+            if (total_marks[j] < total_marks[j + 1])
+            {
+                // Swap total_marks[j] and total_marks[j + 1]
+                double temp_total = total_marks[j];
+                total_marks[j] = total_marks[j + 1];
+                total_marks[j + 1] = temp_total;
+
+                // Swap corresponding student_id[j] and student_id[j + 1]
+                string temp_id = student_id[j];
+                student_id[j] = student_id[j + 1];
+                student_id[j + 1] = temp_id;
+
+                // Swap corresponding student_name[j] and student_name[j + 1]
+                string temp_name = student_name[j];
+                student_name[j] = student_name[j + 1];
+                student_name[j + 1] = temp_name;
+
+                // Swap corresponding maths_marks[j] and maths_marks[j + 1]
+                double temp_maths = maths_marks[j];
+                maths_marks[j] = maths_marks[j + 1];
+                maths_marks[j + 1] = temp_maths;
+
+                // Swap corresponding science_marks[j] and science_marks[j + 1]
+                double temp_science = science_marks[j];
+                science_marks[j] = science_marks[j + 1];
+                science_marks[j + 1] = temp_science;
+
+                // Swap corresponding english_marks[j] and english_marks[j + 1]
+                double temp_english = english_marks[j];
+                english_marks[j] = english_marks[j + 1];
+                english_marks[j + 1] = temp_english;
+            }
+        }
+    }
+    
+    ofstream write_file;
 	write_file.open(file_name.c_str());
-	
-	if(!write_file)
-	{
-		cout << "ERROR!. This file could not be found" << endl;
-	}
-	else
-	{
-		write_file << left << setw(15) << "ID#" << setw(15) << "Name" << setw(15) << "Maths" << setw(15) <<"Science" << setw(15) << "English" << setw(15) << "Total" << endl;
 
-		for(int i = 0; i < rows; i++)
-		{
-			write_file << left << setw(15) << student_id[i] << setw(15) << student_name[i] << setw(15) << maths_marks[i] << setw(15) << science_marks[i] << setw(15) << english_marks[i] << setw(15)<< total_marks[i] << endl;
-		}
-		
-		cout << "Report Successfully Generated to summary.txt" << endl;
-	}
+    if (!write_file)
+    {
+        cout << "ERROR!. This file could not be found" << endl;
+    }
+    else
+    {
+        write_file << "The List of Students Sorted by Total Marks:\n";
+        write_file << left << setw(15) << "ID#" << setw(15);
+        write_file << left << setw(15) << "Name" << setw(15);
+        write_file << left << setw(15) << "Maths" << setw(15);
+        write_file << left << setw(15) << "Science" << setw(15);
+        write_file << left << setw(15) << "English" << setw(15);
+        write_file << left << setw(15) << "Total" << setw(15) << endl;
 
-	write_file.close();
+        for (int i = 0; i < rows; ++i)
+        {
+            write_file << left << setw(15) << student_id[i] << setw(15);
+            write_file << left << setw(15) << student_name[i] << setw(15);
+            write_file << left << setw(15) << maths_marks[i] << setw(15);
+            write_file << left << setw(15) << science_marks[i] << setw(15);
+            write_file << left << setw(15) << english_marks[i] << setw(15);
+            write_file << left << setw(15) << total_marks[i] << endl;
+        }
+
+        cout << "Report Successfully Generated to " << file_name << endl;
+    }
+
+    write_file.close();
 }
+
+
 
 int main()
 {
