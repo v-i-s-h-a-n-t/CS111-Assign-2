@@ -57,7 +57,8 @@
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
-    "iomanip": "cpp"
+    "iomanip": "cpp",
+    "ios": "cpp"
   },
   "C_Cpp.errorSquiggles": "enabled"
 }
