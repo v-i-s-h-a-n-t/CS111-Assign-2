@@ -198,7 +198,7 @@ void print_sorted(int rows, string student_id[], string student_name[], double m
         // Last i elements are already sorted
         for (int j = 0; j < rows - i - 1; ++j) 
 		{
-            if (total_marks[j] < total_marks[j + 1])
+            if (total_marks[j] > total_marks[j + 1])
 			{  
 				// Sorting in descending order
                 // Swap total_marks[j] and total_marks[j + 1]
@@ -272,7 +272,7 @@ void write_report(string file_name, int rows, string student_id[], string studen
     {
         for (int j = 0; j < rows - i - 1; ++j)
         {
-            if (total_marks[j] < total_marks[j + 1])
+            if (total_marks[j] > total_marks[j + 1])
             {
                 // Swap total_marks[j] and total_marks[j + 1]
                 double temp_total = total_marks[j];
@@ -368,6 +368,8 @@ int main()
     double science_marks[CAPACITY];
     double english_marks[CAPACITY];
 	double total_marks[CAPACITY];
+    
+    cout << fixed << setprecision(1) << endl;
     
     welcome_message();
 
