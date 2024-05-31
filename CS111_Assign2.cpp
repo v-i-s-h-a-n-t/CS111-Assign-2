@@ -3,11 +3,10 @@
 #include <fstream>
 #include <string>
 
-
 using namespace std;
 
 // Input validation for choice selection
-int validate_input(int lower_limit, int upper_limit) // perimeters to keep choices between 1 - 6
+int validate_input(int lower_limit, int upper_limit)
 {
     int input;
     cin >> input;
@@ -54,6 +53,7 @@ void end_program(bool& continue_running)
 	cout << "+-------------------------------------+\n";
 }
 
+// Function to start or quit the program
 void program_start_quit(bool& continue_running)
 {
 	char user_decision;
@@ -81,6 +81,7 @@ void program_start_quit(bool& continue_running)
 	}
 }
 
+//Function to fill the diiferent fields of arrays
 void fill_array(string file_name, int& rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[])
 {
 	string remove_header;
@@ -104,6 +105,7 @@ void fill_array(string file_name, int& rows, string student_id[], string student
 	}
 }
 
+//Function to print the entire list as per input file
 void print_entire_list(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[])
 {
 	cout << "\n The Entire List of Students:" << endl;
@@ -123,6 +125,7 @@ void print_entire_list(int rows, string student_id[], string student_name[], dou
 	}
 }
 
+//Function to search for a particular students via his/her ID#
 void print_by_id(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[])
 {
 	string query_id;
@@ -168,6 +171,7 @@ void print_by_id(int rows, string student_id[], string student_name[], double ma
 	}
 }
 
+//Function to calculate the print the entire list with total marks
 void print_by_total(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[])
 {
 	cout << "\n The Entire List of Students with Total:" << endl;
@@ -190,7 +194,7 @@ void print_by_total(int rows, string student_id[], string student_name[], double
 	}
 }
 
-// Function to sort arrays based on total marks using Bubble Sort algorithm
+// Function to sort arrays based on total marks from lowest to highest using Bubble Sort algorithm
 void print_sorted(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[]) 
 {
     for (int i = 0; i < rows - 1; ++i) 
@@ -200,7 +204,7 @@ void print_sorted(int rows, string student_id[], string student_name[], double m
 		{
             if (total_marks[j] > total_marks[j + 1])
 			{  
-				// Sorting in descending order
+				// Sorting in ascending order
                 // Swap total_marks[j] and total_marks[j + 1]
                 double temp_total = total_marks[j];
                 total_marks[j] = total_marks[j + 1];
@@ -267,7 +271,7 @@ void write_report(string file_name, int rows, string student_id[], string studen
         total_marks[i] = maths_marks[i] + science_marks[i] + english_marks[i];
     }
 
-    // Sort the arrays by total marks in descending order
+    // Sort the arrays by total marks in ascending order
     for (int i = 0; i < rows - 1; ++i)
     {
         for (int j = 0; j < rows - i - 1; ++j)
@@ -347,6 +351,8 @@ int main()
 	//Variable declarations
 	int choice;
 	int rows = 0;
+	bool continue_running = true;
+	bool option3_invoked = false;
     
     //Constant declarations
     const int CAPACITY = 300;
@@ -358,8 +364,6 @@ int main()
     const int EXIT_PROGRAM = 6;
     const int FIRST_OPTION = 1;
     const int LAST_OPTION = 6;
-    
-    bool continue_running = true;
     
     //Arrays for storing different categories of student data
     string student_id[CAPACITY];
@@ -406,16 +410,31 @@ int main()
     	else if (choice == PRINT_TOTAL)
     	{
     		print_by_total(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
+    		option3_invoked = true;
 		}
     	
     	else if (choice == PRINT_SORTED)
     	{
-    		print_sorted(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
+    		if (option3_invoked == true)
+    		{
+    			print_sorted(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
+			}
+			else
+			{
+				cout << "Please select option 3 before selecting option 4" << endl;
+			}
 		}
 		
 		else if (choice == WRITE_REPORT)
 		{
-			write_report("summary.txt", rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);	
+			if (option3_invoked == true)	
+			{
+				write_report("summary.txt", rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
+			}
+			else 
+			{
+				cout << "Please select option 3 before selecting option 5" << endl;
+			}
 		}
 		
 		else if (choice == EXIT_PROGRAM)
