@@ -275,9 +275,7 @@ void print_sorted(int rows, string student_id[], string student_name[], double m
 }
 
 void write_report(string file_name, int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[])
-{
-	cout << fixed << setprecision(2) << endl;
-	
+{	
     // Calculate total marks for each student
     for (int i = 0; i < rows; ++i)
     {
@@ -368,6 +366,8 @@ void write_report(string file_name, int rows, string student_id[], string studen
     }
     else
     {
+		write_file << fixed << setprecision(2) << endl;
+
         write_file << "The List of Students Sorted by Total Marks:\n";
         write_file << left << setw(15) << "ID#" << setw(15);
         write_file << left << setw(15) << "Name" << setw(15);
@@ -388,7 +388,7 @@ void write_report(string file_name, int rows, string student_id[], string studen
 
 		// Write averages
         write_file << "\nAverages:\n";
-        write_file << "Maths: " << avg_maths << "\n";
+        write_file << "Maths: "  << avg_maths << "\n";
         write_file << "Science: " << avg_science << "\n";
         write_file << "English: " << avg_english << "\n";
 		write_file << "Total: " << avg_total << "\n";
