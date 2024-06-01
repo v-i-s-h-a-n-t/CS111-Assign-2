@@ -315,11 +315,46 @@ void write_report(string file_name, int rows, string student_id[], string studen
             }
         }
     }
+
+	// Calculate averages and identify highest and lowest marks
+    double total_maths = 0.0, total_science = 0.0, total_english = 0.0, total_sum = 0;
+    double highest_mark = total_marks[0], lowest_mark = total_marks[0];
+    int highest_index = 0, lowest_index = 0;
+	// Index to find student location from sorted list
+
+    for (int i = 0; i < rows; ++i)
+    {
+		// Sum of each subject and total
+        total_maths += maths_marks[i];
+        total_science += science_marks[i];
+        total_english += english_marks[i];
+		total_sum += total_marks[i];
+        
+		// Find new highest mark
+        if (total_marks[i] > highest_mark)
+        {
+            highest_mark = total_marks[i];
+            highest_index = i;
+        }
+        
+		// Find new lowest mark
+        if (total_marks[i] < lowest_mark)
+        {
+            lowest_mark = total_marks[i];
+            lowest_index = i;
+        }
+    }
+
+	// Total sum divided by total students 
+    double avg_maths = total_maths / rows;
+    double avg_science = total_science / rows;
+    double avg_english = total_english / rows;
+	double avg_total = total_sum / rows;
     
     ofstream write_file;
 	write_file.open(file_name.c_str());
 
-    if (!write_file)
+    if (!write_file) // If file isn't found message 
     {
         cout << "ERROR!. This file could not be found" << endl;
     }
@@ -343,13 +378,29 @@ void write_report(string file_name, int rows, string student_id[], string studen
             write_file << left << setw(15) << total_marks[i] << endl;
         }
 
+		// Write averages
+        write_file << "\nAverages:\n";
+        write_file << "Maths: " << avg_maths << "\n";
+        write_file << "Science: " << avg_science << "\n";
+        write_file << "English: " << avg_english << "\n";
+		write_file << "Total: " << avg_total << "\n";
+
+        // Write highest and lowest mark student
+        write_file << "\nStudent with Highest Mark:\n";
+        write_file << "ID#: " << student_id[highest_index] << "\n";
+        write_file << "Name: " << student_name[highest_index] << "\n";
+        write_file << "Total Marks: " << highest_mark << "\n";
+
+        write_file << "\nStudent with Lowest Mark:\n";
+        write_file << "ID#: " << student_id[lowest_index] << "\n";
+        write_file << "Name: " << student_name[lowest_index] << "\n";
+        write_file << "Total Marks: " << lowest_mark << "\n";
+
         cout << "Report Successfully Generated to " << file_name << endl;
     }
 
     write_file.close();
 }
-
-
 
 int main()
 {
