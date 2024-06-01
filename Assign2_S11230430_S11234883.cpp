@@ -16,7 +16,7 @@ int validate_input(int lower_limit, int upper_limit)
     int input;
     cin >> input;
     
-    while(input < lower_limit  || input > upper_limit || cin.fail())
+    while(input < lower_limit  || input > upper_limit || cin.fail()) // Have choice exist between 1 and 6
 	{
 		if (cin.fail())
 		{
@@ -94,17 +94,18 @@ void fill_array(string file_name, int& rows, string student_id[], string student
 	ifstream read_file;
 	read_file.open(file_name.c_str());
 	
-	if(!read_file)
+	if(!read_file) 
 	{
 		cout << "ERROR!. This file could not be found" << endl;
 	}
 	
 	else
 	{
-		getline(read_file, remove_header);
+		getline(read_file, remove_header); // remove first line
 		
+		// While the file can read information
 		while(read_file >> student_id[rows] >> student_name[rows] >> maths_marks[rows] >> science_marks[rows] >> english_marks[rows])
-		{
+		{ 
 			rows++;
 		}
 	}
@@ -134,8 +135,9 @@ void print_entire_list(int rows, string student_id[], string student_name[], dou
 void print_by_id(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[])
 {
 	string query_id;
-	bool data_exists = false;
+	bool data_exists = false; 
 	
+	// Example given to ensure user uses uppercase S
 	cout << "Kindly enter the ID number that you would like to search. Example: S122243" << endl;
 	cin >> query_id;
 	while(cin.fail())
@@ -170,7 +172,7 @@ void print_by_id(int rows, string student_id[], string student_name[], double ma
 	
 	cout << endl;
 
-	if (!data_exists)
+	if (!data_exists) // If bool remains false to the end of the function
 	{
 		cout << "No students were found with the ID# " << query_id << endl;
 	}
@@ -396,6 +398,7 @@ void write_report(string file_name, int rows, string student_id[], string studen
         write_file << "Name: " << student_name[lowest_index] << "\n";
         write_file << "Total Marks: " << lowest_mark << "\n";
 
+		// Message that file has been generated
         cout << "Report Successfully Generated to " << file_name << endl;
     }
 
@@ -429,7 +432,7 @@ int main()
     double english_marks[CAPACITY];
 	double total_marks[CAPACITY];
     
-    cout << fixed << setprecision(1) << endl;
+    cout << fixed << setprecision(1) << endl; // Set variables to 1 decimal point
     
     welcome_message();
 
@@ -452,7 +455,8 @@ int main()
     	cout << "6) Exit program" << endl;
     	cout << "Enter your choice:";
     	choice = validate_input(FIRST_OPTION, LAST_OPTION);
-    	
+
+    	// if/else statements for choice selection
     	if (choice == PRINT_LIST)
     	{
     		print_entire_list(rows, student_id, student_name, maths_marks, science_marks, english_marks);
@@ -466,30 +470,30 @@ int main()
     	else if (choice == PRINT_TOTAL)
     	{
     		print_by_total(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
-    		option3_invoked = true;
+    		option3_invoked = true; // bool to know choice 3 has been invoked
 		}
     	
     	else if (choice == PRINT_SORTED)
     	{
-    		if (option3_invoked == true)
+    		if (option3_invoked == true) // Choice 3 must be invoked before choice 4 can be chosen
     		{
     			print_sorted(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
 			}
 			else
 			{
-				cout << "Please select option 3 before selecting option 4" << endl;
+				cout << "Please select option 3 before selecting option 4" << endl; // Message to invoke choice 3 before continuing
 			}
 		}
 		
 		else if (choice == WRITE_REPORT)
 		{
-			if (option3_invoked == true)	
+			if (option3_invoked == true)	// Choice 3 must be invoked before choice 5 can be chosen
 			{
 				write_report("summary.txt", rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
 			}
 			else 
 			{
-				cout << "Please select option 3 before selecting option 5" << endl;
+				cout << "Please select option 3 before selecting option 5" << endl; // Message to invoke choice 3 before continuing
 			}
 		}
 		
