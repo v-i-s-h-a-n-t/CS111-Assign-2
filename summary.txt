@@ -8,3 +8,19 @@ S123002        Bob            88             77.5           93             258.5
 S123007        Grace          77.5           89             92             258.5          
 S123004        David          92.5           81             86             259.5          
 S123003        Charlie        85             89.5           90             264.5          
+
+Averages:
+Maths: 83.375
+Science: 84.0625
+English: 89.3125
+Total: 256.75
+
+Student with Highest Mark:
+ID#: S123003
+Name: Charlie
+Total Marks: 264.5
+
+Student with Lowest Mark:
+ID#: S123005
+Name: Eve
+Total Marks: 251.5
