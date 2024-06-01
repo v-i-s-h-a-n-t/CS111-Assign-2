@@ -48,9 +48,9 @@ void welcome_message()
 }
 
 //Function to display exit message
-void end_program(bool& continue_running)
+void end_program(bool& continue_executing)
 {
-	continue_running = false;
+	continue_executing = false;
 
 	cout << endl;
 	cout << "+-------------------------------------+\n";
@@ -59,7 +59,7 @@ void end_program(bool& continue_running)
 }
 
 // Function to start or quit the program
-void program_start_quit(bool& continue_running)
+void program_start_quit(bool& continue_executing)
 {
 	char user_decision;
 	cout << "Enter S to start or Q to quit" << endl;
@@ -77,12 +77,12 @@ void program_start_quit(bool& continue_running)
 	
 	if (user_decision == 'S' || user_decision == 's')
 	{
-		continue_running = true;
+		continue_executing = true;
 	}
 	
 	else if (user_decision == 'Q' || user_decision == 'q')
 	{
-		continue_running = false;
+		continue_executing = false;
 	}
 }
 
@@ -101,7 +101,7 @@ void fill_array(string file_name, int& rows, string student_id[], string student
 	
 	else
 	{
-		getline(read_file, remove_header); // remove first line
+		getline(read_file, remove_header); // remove the header lines
 		
 		// While the file can read information
 		while(read_file >> student_id[rows] >> student_name[rows] >> maths_marks[rows] >> science_marks[rows] >> english_marks[rows])
@@ -114,7 +114,8 @@ void fill_array(string file_name, int& rows, string student_id[], string student
 //Function to print the entire list as per input file
 void print_entire_list(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[])
 {
-	cout << "\n The Entire List of Students:" << endl;
+	cout << "\nThe Entire List of Students:" << endl;
+	cout << endl;
 	cout << left << setw(15) << "ID#" << setw(10);
 	cout << left << setw(15) << "Name" << setw(15);
 	cout << left << setw(15) << "Maths" << setw(10);
@@ -150,7 +151,8 @@ void print_by_id(int rows, string student_id[], string student_name[], double ma
 		cin >> query_id;
 	}
 	
-	cout << "List of student(s) matching the given ID:" << endl;
+	cout << "\nList of student(s) matching the given ID:" << endl;
+	cout << endl;
 	cout << left << setw(15) << "ID#" << setw(15);
 	cout << left << setw(15) << "Name" << setw(15);
 	cout << left << setw(15) << "Maths" << setw(15);
@@ -181,7 +183,8 @@ void print_by_id(int rows, string student_id[], string student_name[], double ma
 //Function to calculate the print the entire list with total marks
 void print_by_total(int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[])
 {
-	cout << "\n The Entire List of Students with Total:" << endl;
+	cout << "\nThe Entire List of Students with Total:" << endl;
+	cout << endl;
 	cout << left << setw(15) << "ID#" << setw(10);
 	cout << left << setw(15) << "Name" << setw(15);
 	cout << left << setw(15) << "Maths" << setw(10);
@@ -212,46 +215,47 @@ void print_sorted(int rows, string student_id[], string student_name[], double m
             if (total_marks[j] > total_marks[j + 1])
 			{  
 				// Sorting in ascending order
-                // Swap total_marks[j] and total_marks[j + 1]
+                // Sort the total mark for each student
                 double temp_total = total_marks[j];
                 total_marks[j] = total_marks[j + 1];
                 total_marks[j + 1] = temp_total;
 
-                // Swap corresponding student_id[j] and student_id[j + 1]
+                // Swap the ID# according to the total mark
                 string temp_id = student_id[j];
                 student_id[j] = student_id[j + 1];
                 student_id[j + 1] = temp_id;
 
-                // Swap corresponding student_name[j] and student_name[j + 1]
+                // Swap the student name according to the total mark
                 string temp_name = student_name[j];
                 student_name[j] = student_name[j + 1];
                 student_name[j + 1] = temp_name;
 
-                // Swap corresponding maths_marks[j] and maths_marks[j + 1]
+                // Swap the maths marks according to the total mark
                 double temp_maths = maths_marks[j];
                 maths_marks[j] = maths_marks[j + 1];
                 maths_marks[j + 1] = temp_maths;
 
-                // Swap corresponding science_marks[j] and science_marks[j + 1]
+                // Swap the science marks according to the total mark
                 double temp_science = science_marks[j];
                 science_marks[j] = science_marks[j + 1];
                 science_marks[j + 1] = temp_science;
 
-                // Swap corresponding english_marks[j] and english_marks[j + 1]
+                // Swap english marks according to the total mark
                 double temp_english = english_marks[j];
                 english_marks[j] = english_marks[j + 1];
                 english_marks[j + 1] = temp_english;
             }
         }
     }
-
-	    for (int i = 0; i < rows; i++)
+		
+	for (int i = 0; i < rows; i++)
 	{
         total_marks[i] = maths_marks[i] + science_marks[i] + english_marks[i];
     }
 
 	// Print the sorted list
-    cout << "\n The List of Students Sorted by Total Marks:" << endl;
+    cout << "\nThe List of Students Sorted by Total Marks (Lowest to Highest):" << endl;
+    cout << endl;
     cout << left << setw(15) << "ID#" << setw(15);
     cout << left << setw(15) << "Name" << setw(15);
     cout << left << setw(15) << "Maths" << setw(15);
@@ -272,6 +276,8 @@ void print_sorted(int rows, string student_id[], string student_name[], double m
 
 void write_report(string file_name, int rows, string student_id[], string student_name[], double maths_marks[], double science_marks[], double english_marks[], double total_marks[])
 {
+	cout << fixed << setprecision(2) << endl;
+	
     // Calculate total marks for each student
     for (int i = 0; i < rows; ++i)
     {
@@ -285,44 +291,44 @@ void write_report(string file_name, int rows, string student_id[], string studen
         {
             if (total_marks[j] > total_marks[j + 1])
             {
-                // Swap total_marks[j] and total_marks[j + 1]
+                // Sort the total mark for each student
                 double temp_total = total_marks[j];
                 total_marks[j] = total_marks[j + 1];
                 total_marks[j + 1] = temp_total;
 
-                // Swap corresponding student_id[j] and student_id[j + 1]
+                // Swap the ID# according to the total mark
                 string temp_id = student_id[j];
                 student_id[j] = student_id[j + 1];
                 student_id[j + 1] = temp_id;
 
-                // Swap corresponding student_name[j] and student_name[j + 1]
+                // Swap the student name according to the total mark
                 string temp_name = student_name[j];
                 student_name[j] = student_name[j + 1];
                 student_name[j + 1] = temp_name;
 
-                // Swap corresponding maths_marks[j] and maths_marks[j + 1]
+                // Swap the maths marks according to the total mark
                 double temp_maths = maths_marks[j];
                 maths_marks[j] = maths_marks[j + 1];
                 maths_marks[j + 1] = temp_maths;
 
-                // Swap corresponding science_marks[j] and science_marks[j + 1]
+                // Swap the science marks according to the total mark
                 double temp_science = science_marks[j];
                 science_marks[j] = science_marks[j + 1];
                 science_marks[j + 1] = temp_science;
 
-                // Swap corresponding english_marks[j] and english_marks[j + 1]
+                // Swap the english marks according to the total mark
                 double temp_english = english_marks[j];
                 english_marks[j] = english_marks[j + 1];
                 english_marks[j + 1] = temp_english;
             }
         }
     }
-
+	
 	// Calculate averages and identify highest and lowest marks
-    double total_maths = 0.0, total_science = 0.0, total_english = 0.0, total_sum = 0;
+    double total_maths = 0, total_science = 0, total_english = 0, total_sum = 0;
     double highest_mark = total_marks[0], lowest_mark = total_marks[0];
+    // Index to find student location from sorted list
     int highest_index = 0, lowest_index = 0;
-	// Index to find student location from sorted list
 
     for (int i = 0; i < rows; ++i)
     {
@@ -356,7 +362,7 @@ void write_report(string file_name, int rows, string student_id[], string studen
     ofstream write_file;
 	write_file.open(file_name.c_str());
 
-    if (!write_file) // If file isn't found message 
+    if (!write_file) // If file isn't found, display error message 
     {
         cout << "ERROR!. This file could not be found" << endl;
     }
@@ -410,7 +416,7 @@ int main()
 	//Variable declarations
 	int choice;
 	int rows = 0;
-	bool continue_running = true;
+	bool continue_executing = true;
 	bool option3_invoked = false;
     
     //Constant declarations
@@ -436,16 +442,16 @@ int main()
     
     welcome_message();
 
-	program_start_quit(continue_running);
+	program_start_quit(continue_executing);
     
-    while (continue_running)
+    while (continue_executing)
     {
     	rows = 0;
     	fill_array("studentmarks.txt", rows, student_id, student_name, maths_marks, science_marks, english_marks);
     	
     	cout << endl;
     	
-    	//Display main menu 
+    	// Display main menu 
     	cout << "Menu:" << endl;
     	cout << "1) Print the Entire List" << endl;
     	cout << "2) Print Details of Student Matching a Given ID" << endl;
@@ -459,16 +465,19 @@ int main()
     	// if/else statements for choice selection
     	if (choice == PRINT_LIST)
     	{
+    		// Call print entire list function
     		print_entire_list(rows, student_id, student_name, maths_marks, science_marks, english_marks);
 		}
 		
 		else if (choice == PRINT_DETAILS)
 		{
+			// Call print by id function
 			print_by_id(rows, student_id, student_name, maths_marks, science_marks, english_marks);
 		}
     	
     	else if (choice == PRINT_TOTAL)
     	{
+    		// Call print by total function
     		print_by_total(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
     		option3_invoked = true; // bool to know choice 3 has been invoked
 		}
@@ -477,6 +486,7 @@ int main()
     	{
     		if (option3_invoked == true) // Choice 3 must be invoked before choice 4 can be chosen
     		{
+    			// Call print sorted function
     			print_sorted(rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
 			}
 			else
@@ -487,8 +497,9 @@ int main()
 		
 		else if (choice == WRITE_REPORT)
 		{
-			if (option3_invoked == true)	// Choice 3 must be invoked before choice 5 can be chosen
+			if (option3_invoked == true) // Choice 3 must be invoked before choice 5 can be chosen
 			{
+				// 	Call write report function
 				write_report("summary.txt", rows, student_id, student_name, maths_marks, science_marks, english_marks, total_marks);
 			}
 			else 
@@ -499,7 +510,8 @@ int main()
 		
 		else if (choice == EXIT_PROGRAM)
 		{
-			end_program(continue_running);
+			// Call end program function
+			end_program(continue_executing);
 		}
 	}
 	
