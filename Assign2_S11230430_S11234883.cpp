@@ -2,7 +2,6 @@
 //ID's:                 S11230430,              S11234883
 //Tutorial Groups:      Thursday (11am - 1pm),  Tuesday (3pm - 5pm)
 
-
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -366,7 +365,8 @@ void write_report(string file_name, int rows, string student_id[], string studen
     }
     else
     {
-		write_file << fixed << setprecision(2) << endl;
+    	// Display answers to 1 decimal place
+		write_file << fixed << setprecision(1) << endl;
 
         write_file << "The List of Students Sorted by Total Marks:\n";
         write_file << left << setw(15) << "ID#" << setw(15);
@@ -385,7 +385,10 @@ void write_report(string file_name, int rows, string student_id[], string studen
             write_file << left << setw(15) << english_marks[i] << setw(15);
             write_file << left << setw(15) << total_marks[i] << endl;
         }
-
+		
+		// Display answers to 2 decimal places
+		write_file << fixed << setprecision(2) << endl;
+		
 		// Write averages
         write_file << "\nAverages:\n";
         write_file << "Maths: "  << avg_maths << "\n";
@@ -403,7 +406,8 @@ void write_report(string file_name, int rows, string student_id[], string studen
         write_file << "ID#: " << student_id[lowest_index] << "\n";
         write_file << "Name: " << student_name[lowest_index] << "\n";
         write_file << "Total Marks: " << lowest_mark << "\n";
-
+		
+		cout << endl;
 		// Message that file has been generated
         cout << "Report Successfully Generated to " << file_name << endl;
     }
@@ -440,13 +444,17 @@ int main()
     
     cout << fixed << setprecision(1) << endl; // Set variables to 1 decimal point
     
+    // Call function to display welcome screen
     welcome_message();
-
+	
+	// Call program start quit function
 	program_start_quit(continue_executing);
     
     while (continue_executing)
     {
     	rows = 0;
+    	
+    	// Call fill array function while user enters S.
     	fill_array("studentmarks.txt", rows, student_id, student_name, maths_marks, science_marks, english_marks);
     	
     	cout << endl;
