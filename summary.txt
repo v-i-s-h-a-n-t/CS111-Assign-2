@@ -1,5 +1,6 @@
 
-The List of Students Sorted by Total Marks:
+The List of Students Sorted by Total Marks (Lowest to Highest):
+
 ID#            Name           Maths          Science        English        Total          
 S123005        Eve            79.0           84.5           88.0           251.5          
 S123001        Alice          78.5           82.0           91.5           252.0          

@@ -323,9 +323,6 @@ void write_report(string file_name, int rows, string student_id[], string studen
 	
 	// Calculate averages and identify highest and lowest marks
     double total_maths = 0, total_science = 0, total_english = 0, total_sum = 0;
-    double highest_mark = total_marks[0], lowest_mark = total_marks[0];
-    // Index to find student location from sorted list
-    int highest_index = 0, lowest_index = 0;
 
     for (int i = 0; i < rows; ++i)
     {
@@ -334,23 +331,18 @@ void write_report(string file_name, int rows, string student_id[], string studen
         total_science += science_marks[i];
         total_english += english_marks[i];
 		total_sum += total_marks[i];
-        
-		// Find new highest mark
-        if (total_marks[i] > highest_mark)
-        {
-            highest_mark = total_marks[i];
-            highest_index = i;
-        }
-        
-		// Find new lowest mark
-        if (total_marks[i] < lowest_mark)
-        {
-            lowest_mark = total_marks[i];
-            lowest_index = i;
-        }
     }
+    
+    //Variable to store the highest mark
+    double highest_mark = total_marks[rows - 1];
+    //Variable to store the lowest mark
+    double lowest_mark = total_marks[0];
+    //Variable to store the highest index
+    int highest_index = rows - 1;
+    //Variable to store the lowest index
+    int lowest_index = 0;
 
-	// Total sum divided by total students 
+	// Calulate the averages for maths, science, english and total marks
     double avg_maths = total_maths / rows;
     double avg_science = total_science / rows;
     double avg_english = total_english / rows;
@@ -368,7 +360,8 @@ void write_report(string file_name, int rows, string student_id[], string studen
     	// Display answers to 1 decimal place
 		write_file << fixed << setprecision(1) << endl;
 
-        write_file << "The List of Students Sorted by Total Marks:\n";
+        write_file << "The List of Students Sorted by Total Marks (Lowest to Highest):\n";
+        write_file << endl;
         write_file << left << setw(15) << "ID#" << setw(15);
         write_file << left << setw(15) << "Name" << setw(15);
         write_file << left << setw(15) << "Maths" << setw(15);
@@ -417,13 +410,7 @@ void write_report(string file_name, int rows, string student_id[], string studen
 
 int main()
 {
-	//Variable declarations
-	int choice;
-	int rows = 0;
-	bool continue_executing = true;
-	bool option3_invoked = false;
-    
-    //Constant declarations
+	//Constant declarations
     const int CAPACITY = 300;
     const int PRINT_LIST = 1;
     const int PRINT_DETAILS = 2;
@@ -433,6 +420,12 @@ int main()
     const int EXIT_PROGRAM = 6;
     const int FIRST_OPTION = 1;
     const int LAST_OPTION = 6;
+    
+	//Variable declarations
+	int choice;
+	int rows = 0;
+	bool continue_executing = true;
+	bool option3_invoked = false;
     
     //Arrays for storing different categories of student data
     string student_id[CAPACITY];
@@ -499,7 +492,7 @@ int main()
 			}
 			else
 			{
-				cout << "Please select option 3 before selecting option 4" << endl; // Message to invoke choice 3 before continuing
+				cout << "Please select option 3 to calculate the total before selecting option 4" << endl; // Message to invoke choice 3 before continuing
 			}
 		}
 		
@@ -512,7 +505,7 @@ int main()
 			}
 			else 
 			{
-				cout << "Please select option 3 before selecting option 5" << endl; // Message to invoke choice 3 before continuing
+				cout << "Please select option 3 to calculate the total before selecting option 5" << endl; // Message to invoke choice 3 before continuing
 			}
 		}
 		
